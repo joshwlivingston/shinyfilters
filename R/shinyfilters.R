@@ -172,6 +172,7 @@ method(filterInput, class_shinyfilters) <- function(x, ...) {
 }
 
 ## Methods: $, [[, [, names(), dim(), .DollarNames(), str() ####
+#' @exportS3Method NULL
 `$.shinyfilters::shinyfilters` <- function(x, name) {
 	._check_not_inspected(parent.frame())
 	._config_column(x, name, call = call("$", substitute(x), as.name(name)))
@@ -194,11 +195,13 @@ method(filterInput, class_shinyfilters) <- function(x, ...) {
 	)
 }
 
+#' @exportS3Method NULL
 `str.shinyfilters::shinyfilters` <- function(object, ...) {
 	._check_not_inspected(parent.frame())
 	NextMethod()
 }
 
+#' @exportS3Method NULL
 `[[.shinyfilters::shinyfilters` <- function(x, i, ...) {
 	call <- sys.call()
 	call[[1]] <- as.name("[[")
@@ -216,14 +219,17 @@ method(filterInput, class_shinyfilters) <- function(x, ...) {
 	inputs
 }
 
+#' @exportS3Method NULL
 `.DollarNames.shinyfilters::shinyfilters` <- function(x, pattern = "") {
 	grep(pattern, names(x), value = TRUE)
 }
 
+#' @exportS3Method NULL
 `names.shinyfilters::shinyfilters` <- function(x) {
 	names(x@data)
 }
 
+#' @exportS3Method NULL
 `[.shinyfilters::shinyfilters` <- function(x, i, ...) {
 	call <- sys.call()
 	call[[1]] <- as.name("[")
@@ -248,10 +254,12 @@ method(filterInput, class_shinyfilters) <- function(x, ...) {
 	}
 }
 
+#' @exportS3Method NULL
 `dim.shinyfilters::shinyfilters` <- function(x) {
 	dim(x@data)
 }
 
+#' @exportS3Method NULL
 `length.shinyfilters::shinyfilters` <- function(x) {
 	length(x@data)
 }
@@ -259,6 +267,7 @@ method(filterInput, class_shinyfilters) <- function(x, ...) {
 # shiny renders the page after its restore context has closed, so inputs
 # created here would silently ignore bookmarked values. Inside a session
 # (`renderUI()`, `insertUI()`), the session's restore context still applies.
+#' @exportS3Method NULL
 `as.tags.shinyfilters::shinyfilters` <- function(x, ...) {
 	bookmarking <- !identical(
 		getShinyOption("bookmarkStore", "disable"),
@@ -276,14 +285,17 @@ method(filterInput, class_shinyfilters) <- function(x, ...) {
 	filterInput(x)
 }
 
+#' @exportS3Method NULL
 `as.data.frame.shinyfilters::shinyfilters` <- function(x, ...) {
 	return(x@data)
 }
 
+#' @exportS3Method NULL
 `as_tibble.shinyfilters::shinyfilters` <- function(x, ...) {
 	tibble::as_tibble(x@data)
 }
 
+#' @exportS3Method NULL
 `as.data.table.shinyfilters::shinyfilters` <- function(x, ...) {
 	data.table::as.data.table(x@data)
 }
@@ -372,6 +384,7 @@ abort_columns_not_found <- function(x, call) {
 }
 
 ## Method: print() ####
+#' @exportS3Method NULL
 `print.shinyfilters::shinyfilters` <- function(x, ...) {
 	data <- x@data
 	nms <- names(data)

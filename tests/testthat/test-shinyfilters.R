@@ -831,6 +831,40 @@ test_that("str() shows a config's structure", {
 	expect_output(str(cfg), "<shinyfilters::shinyfilters>", fixed = TRUE)
 })
 
+test_that("dim(), length(), and coercion S3 methods are registered", {
+	cfg <- shinyfilters(df_config)
+	expect_identical(dim(cfg), dim(df_config))
+	expect_identical(length(cfg), length(df_config))
+	expect_identical(htmltools::as.tags(cfg), filterInput(cfg))
+	expect_identical(as.data.frame(cfg), df_config)
+	if (requireNamespace("tibble", quietly = TRUE)) {
+		expect_identical(tibble::as_tibble(cfg), tibble::as_tibble(df_config))
+	}
+	if (requireNamespace("data.table", quietly = TRUE)) {
+		expect_identical(
+			data.table::as.data.table(cfg),
+			data.table::as.data.table(df_config)
+		)
+	}
+})
+
+test_that("roxygen2 does not warn about hand-registered S3 methods", {
+	skip_if_not_installed("roxygen2")
+	pkg_root <- test_path("..", "..")
+	skip_if_not(file.exists(file.path(pkg_root, "R", "shinyfilters.R")))
+
+	ns <- asNamespace("shinyfilters")
+	blocks <- roxygen2::parse_package(pkg_root, env = ns)
+	expect_no_message(
+		roxygen2::roclet_process(
+			roxygen2::namespace_roclet(),
+			blocks,
+			env = ns,
+			base_path = pkg_root
+		)
+	)
+})
+
 test_that("`[` returns a config with the selected columns", {
 	cfg <- with_filters(shinyfilters(df_config, slider = TRUE), x = "radio")
 	sub <- cfg[c("x", "letters")]
